@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrishiMitra - Smart Crop Advisory System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2e7d32;
+            --secondary: #7cb342;
+            --accent: #ff9800;
+            --light: #f5f9f5;
+            --dark: #1b5e20;
+            --text: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background-color: #f8fdf8;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #e65100;
+            transform: translateY(-3px);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary);
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1625246336722-891c9e127978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            background-color: var(--primary);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 80px 0;
+            background-color: #f0f7f0;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+        
+        /* Advisory Tool */
+        .advisory-tool {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .tool-container {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 5px;
+            border-left: 4px solid var(--secondary);
+            display: none;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background-color: #f0f7f0;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        
+        /* Page Styles */
+        .page {
+            display: none;
+            padding: 60px 0;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .steps {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 15px;
+                right: 20px;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .nav-menu.active {
+                display: block;
+            }
+
+        }
+        #floating-weather {
+    position: fixed;
+    top: 70px;
+    left: 10px;
+    background-color: #549087;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    width: 180px;
+    font-size: 0.9rem;
+    z-index: 2000;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#floating-weather:hover {
+    background-color: var(--secondary);
+}
+
+#floating-weather h4 {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+#floating-weather-content p {
+    margin: 5px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+    </style>
+</head>
+<body>
+    <!-- Login Overlay -->
+<div id="login-overlay" aria-label="Login Page" role="dialog" aria-modal="true" tabindex="0" style="position: fixed; inset: 0; background: #2e7d32; display: flex; justify-content: center; align-items: center; z-index: 3000;">
+    <form id="login-form" style="background: white; padding: 40px; border-radius: 10px; width: 320px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+        <h2 style="text-align:center; margin-bottom: 20px; color: var(--primary);">Login to KrishiMitra</h2>
+        <label for="username" style="display:block; margin-bottom: 8px; font-weight: 600;">Username</label>
+        <input type="text" id="username" name="username" required style="width: 100%; padding: 10px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 5px;">
+        
+        <label for="password" style="display:block; margin-bottom: 8px; font-weight: 600;">Password</label>
+        <input type="password" id="password" name="password" required style="width: 100%; padding: 10px; margin-bottom: 30px; border: 1px solid #ccc; border-radius: 5px;">
+        
+        <button type="submit" class="btn" style="width: 100%;">Login</button>
+    </form>
+</div>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    <h1>KrishiMitra</h1>
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav class="nav-menu">
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="advisory">Crop Advisory</a></li>
+                        <li><a href="#" class="nav-link" data-page="market">Market Prices</a></li>
+                        <li><a href="#" class="nav-link" data-page="resources">Resources</a></li>
+                        <li><a href="#" class="nav-link" data-page="resources">AI Assitance</a></li>
+                        <label for="myDropdown"></label>
+                        <div class="lang-switcher" aria-label="Language Switcher">
+                            <select id="myDropdown" name="dropdownOptions">
+                            <option value="en" >English</option>
+                            <option value="hi" >हिन्दी</option>
+                            <option value="bn" >বাংলা</option>
+                            <option value="ta" >தமிழ்</option>
+                            <option value="te" >తెలుగు</option>
+                            <option value="mr" >मराठी</option>
+                        </select>
+                        </div>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Smart Crop Advisory for Small & Marginal Farmers</h2>
+                    <p>Get personalized, AI-powered advice for your crops. Increase yields, reduce costs, and farm smarter with our expert guidance.</p>
+                    <a href="#" class="btn nav-link" data-page="advisory">Get Free Advice</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>How We Help Farmers</h2>
+                    <p>Our smart advisory system provides actionable insights tailored to your specific farming conditions</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-cloud-sun"></i>
+                        </div>
+                        <h3>Weather Alerts</h3>
+                        <p>Get precise weather forecasts and alerts for your specific location to protect your crops.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bug"></i>
+                        </div>
+                        <h3>Pest Management</h3>
+                        <p>Identify and manage pests and diseases with eco-friendly solutions.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <h3>Irrigation Advice</h3>
+                        <p>Optimize water usage with smart irrigation recommendations.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Yield Prediction</h3>
+                        <p>Accurate yield forecasts to help you plan harvest and sales.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="how-it-works">
+            <div class="container">
+                <div class="section-title">
+                    <h2>How It Works</h2>
+                    <p>Getting personalized crop advice is simple with our system</p>
+                </div>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Share Your Details</h3>
+                        <p>Tell us about your crops, location, and soil type</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>We Analyze</h3>
+                        <p>Our system processes your data with weather and market information</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Get Recommendations</h3>
+                        <p>Receive actionable advice on your phone via SMS or app</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="testimonials">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Success Stories</h2>
+                    <p>Hear from farmers who have benefited from our advisory system</p>
+                </div>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "The pest management advice saved my cotton crop from whitefly infestation. I was able to take action before it was too late."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <h4>Rajesh Kumar</h4>
+                                <p>Cotton Farmer, Maharashtra</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "The irrigation advice helped me reduce water usage by 30% while maintaining my yield. This saved me money and helped the environment."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <h4>Priya Singh</h4>
+                                <p>Rice Farmer, Punjab</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "The weather alerts warned me about unexpected rains, allowing me to harvest my wheat crop just in time. Saved me from major losses."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <h4>Amir Khan</h4>
+                                <p>Wheat Farmer, Uttar Pradesh</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crop Advisory Page -->
+    <section id="advisory" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Crop Advisory Tool</h2>
+                <p>Get personalized recommendations for your crops based on your location and conditions</p>
+            </div>
+            <div class="tool-container">
+                <form id="advisory-form">
+                    <div class="form-group">
+                        <label for="crop-type">Crop Type</label>
+                        <select id="crop-type">
+                            <option value="">Select Crop</option>
+                            <option value="wheat">Wheat</option>
+                            <option value="rice">Rice</option>
+                            <option value="corn">Corn</option>
+                            <option value="sugarcane">Sugarcane</option>
+                            <option value="cotton">Cotton</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="region">Region/State</label>
+                        <select id="region">
+                            <option value="">Select Region</option>
+                            <option value="north">Northern India</option>
+                            <option value="south">Southern India</option>
+                            <option value="east">Eastern India</option>
+                            <option value="west">Western India</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="soil-type">Soil Type</label>
+                        <select id="soil-type">
+                            <option value="">Select Soil Type</option>
+                            <option value="clay">Clay</option>
+                            <option value="sandy">Sandy</option>
+                            <option value="loamy">Loamy</option>
+                            <option value="black">Black Soil</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="area">Farm Area (acres)</label>
+                        <input type="number" id="area" placeholder="Enter area in acres">
+                    </div>
+                    <button type="submit" class="btn">Get Advice</button>
+                </form>
+                <div class="result" id="result">
+                    <h3>Your Personalized Advice</h3>
+                    <p id="advice-text">Based on your inputs, we'll provide specific recommendations here.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Prices Page -->
+    <section id="market" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Market Prices</h2>
+                <p>Latest commodity prices in your region</p>
+            </div>
+            <div class="tool-container">
+                <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                    <thead>
+                        <tr style="background-color: var(--primary); color: white;">
+                            <th style="padding: 12px; text-align: left;">Crop</th>
+                            <th style="padding: 12px; text-align: left;">Price (₹/kg)</th>
+                            <th style="padding: 12px; text-align: left;">Market</th>
+                            <th style="padding: 12px; text-align: left;">Trend</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 12px;">Wheat</td>
+                            <td style="padding: 12px;">24.50</td>
+                            <td style="padding: 12px;">Delhi Mandi</td>
+                            <td style="padding: 12px; color: green;">↑ 2%</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 12px;">Rice</td>
+                            <td style="padding: 12px;">32.75</td>
+                            <td style="padding: 12px;">Kolkata Mandi</td>
+                            <td style="padding: 12px; color: red;">↓ 1.5%</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 12px;">Cotton</td>
+                            <td style="padding: 12px;">68.20</td>
+                            <td style="padding: 12px;">Mumbai Market</td>
+                            <td style="padding: 12px; color: green;">↑ 3.2%</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 12px;">Sugarcane</td>
+                            <td style="padding: 12px;">3.45</td>
+                            <td style="padding: 12px;">UP Market</td>
+                            <td style="padding: 12px; color: orange;">→ Stable</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Page -->
+    <section id="resources" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Farming Resources</h2>
+                <p>Educational materials and guides for better farming practices</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Crop Guides</h3>
+                    <p>Detailed guides for growing various crops in different conditions</p>
+                    <a href="#" class="btn" style="margin-top: 15px;">Download</a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Video Tutorials</h3>
+                    <p>Step-by-step videos on modern farming techniques</p>
+                    <a href="#" class="btn" style="margin-top: 15px;">Watch</a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Farming Calendar</h3>
+                    <p>Optimal timing for planting and harvesting different crops</p>
+                    <a href="#" class="btn" style="margin-top: 15px;">View</a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>Expert Help</h3>
+                    <p>Connect with agricultural experts for personalized guidance</p>
+                    <a href="#" class="btn" style="margin-top: 15px;">Contact</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>KrishiMitra</h3>
+                    <p>Empowering small and marginal farmers with smart crop advisory services for sustainable agriculture.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="advisory">Crop Advisory</a></li>
+                        <li><a href="#" class="nav-link" data-page="weather">Weather</a></li>
+                        <li><a href="#" class="nav-link" data-page="market">Market Prices</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +91 9876543210</li>
+                        <li><i class="fas fa-envelope"></i> info@krishimitra.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Agriculture Center, New Delhi</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 KrishiMitra. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    
+        
+
+
+<script>
+    // State management
+    let currentUser = { name: 'Test User', phone: '+911234567890' }; // Dummy user
+    let userCity = 'Delhi'; // Dummy city for weather
+    let currentAnalysisMethod = 'manual';
+    let chatSessionId = 'session_dummy'; // Dummy chat session ID
+
+    // DOM elements
+    const authOverlay = document.getElementById('auth-overlay');
+    const userInfo = document.getElementById('user-info');
+    const floatingWeather = document.getElementById('floating-weather');
+
+    // Initialize app
+    document.addEventListener('DOMContentLoaded', function() {
+        // Bypass auth: Hide overlay and show dummy user
+        authOverlay.style.display = 'none';
+        showUserInfo();
+        loadWeatherForCity(userCity); // Load dummy weather
+        initializeNavigation();
+        initializeForms();
+        initializeWeatherWidget();
+
+        // Add click handler for weather widget
+        floatingWeather.addEventListener('click', function() {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById('weather').classList.add('active');
+            window.scrollTo(0, 0);
+        });
+    });
+
+    // Show user info in header
+    function showUserInfo() {
+        if (currentUser) {
+            document.getElementById('user-name').textContent = Welcome, ${currentUser.name};
+            userInfo.style.display = 'flex';
+        }
+    }
+
+    // Show message (error/success)
+    function showMessage(elementId, message, type = 'error') {
+        const element = document.getElementById(elementId);
+        element.innerHTML = <div class="${type}-message">${message}</div>;
+    }
+
+    // Clear message
+    function clearMessage(elementId) {
+        document.getElementById(elementId).innerHTML = '';
+    }
+
+    // Form switching functions
+    function showLoginForm() {
+        document.getElementById('login-form').style.display = 'block';
+        document.getElementById('signup-form').style.display = 'none';
+        document.getElementById('otp-form').style.display = 'none';
+        clearMessage('auth-message');
+        clearMessage('signup-message');
+        clearMessage('otp-message');
+    }
+
+    function showSignupForm() {
+        document.getElementById('login-form').style.display = 'none';
+        document.getElementById('signup-form').style.display = 'block';
+        document.getElementById('otp-form').style.display = 'none';
+        clearMessage('auth-message');
+        clearMessage('signup-message');
+        clearMessage('otp-message');
+    }
+
+    function showOtpForm(phone) {
+        document.getElementById('login-form').style.display = 'none';
+        document.getElementById('signup-form').style.display = 'none';
+        document.getElementById('otp-form').style.display = 'block';
+        document.getElementById('otp-phone-display').textContent = phone;
+        clearMessage('auth-message');
+        clearMessage('signup-message');
+        clearMessage('otp-message');
+    }
+
+    // Toggle analysis method
+    function toggleAnalysisMethod(method) {
+        currentAnalysisMethod = method;
+        document.getElementById('manual-toggle').classList.remove('active');
+        document.getElementById('health-card-toggle').classList.remove('active');
+        document.getElementById(${method}-toggle).classList.add('active');
+
+        const manualForm = document.getElementById('manual-form');
+        const healthCardForm = document.getElementById('health-card-form');
+        if (method === 'manual') {
+            manualForm.style.display = 'block';
+            healthCardForm.style.display = 'none';
+        } else {
+            manualForm.style.display = 'none';
+            healthCardForm.style.display = 'block';
+        }
+
+        document.getElementById('result').style.display = 'none';
+    }
+
+    // Image preview
+    function previewImage(input, previewId) {
+        const preview = document.getElementById(previewId);
+        const previewImg = document.getElementById(previewId + '-img');
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+                preview.style.display = 'block';
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    // Remove image
+    function removeImage(inputId, previewId) {
+        document.getElementById(inputId).value = '';
+        document.getElementById(previewId).style.display = 'none';
+    }
+
+    // Simulated auth functions
+    function signup() {
+        showMessage('signup-message', 'Account created successfully! (Dummy)', 'success');
+        setTimeout(() => {
+            showLoginForm();
+            document.getElementById('login-phone').value = '+911234567890';
+        }, 1500);
+    }
+
+    function sendOtp() {
+        showMessage('auth-message', 'OTP sent successfully! (Dummy)', 'success');
+        setTimeout(() => {
+            showOtpForm('+911234567890');
+        }, 1500);
+    }
+
+    function verifyOtp() {
+        showMessage('otp-message', 'Login successful! (Dummy)', 'success');
+        setTimeout(() => {
+            authOverlay.style.display = 'none';
+            showUserInfo();
+            loadWeatherForCity(userCity);
+        }, 1500);
+    }
+
+    function resendOtp() {
+        showMessage('otp-message', 'OTP resent successfully! (Dummy)', 'success');
+    }
+
+    function logout() {
+        authOverlay.style.display = 'flex';
+        userInfo.style.display = 'none';
+        showLoginForm();
+        loadWeatherForCity('Delhi');
+    }
+
+    // Weather functions with dummy data
+    function loadWeatherForCity(cityName) {
+        updateWeatherWidget('success', cityName, {
+            name: cityName,
+            weather: [{ main: 'Clear', description: 'clear sky' }],
+            main: { temp: 298.15, humidity: 65, feels_like: 299.15, pressure: 1013 },
+            wind: { speed: 2.5 }
+        });
+    }
+
+    function updateWeatherWidget(status, cityName, weatherData) {
+        const cityElement = document.getElementById('weather-city-name');
+        const contentElement = document.getElementById('floating-weather-content');
+        cityElement.textContent = cityName || 'Unknown City';
+
+        if (status === 'success' && weatherData) {
+            const temp = Math.round(weatherData.main.temp - 273.15);
+            contentElement.innerHTML = `
+                <p><i class="fas fa-temperature-high"></i> ${temp}°C</p>
+                <p><i class="fas fa-tint"></i> ${weatherData.main.humidity}% Humidity</p>
+                <p><i class="fas fa-cloud"></i> ${weatherData.weather[0].main}</p>
+                <p><i class="fas fa-wind"></i> ${weatherData.wind.speed} m/s</p>
+            `;
+        }
+    }
+
+    function getWeatherForCity(city) {
+        const resultDiv = document.getElementById('weather-result');
+        const weatherDataDiv = document.getElementById('weather-data');
+        if (!city) {
+            alert('Please enter a city name');
+            return;
+        }
+
+        weatherDataDiv.innerHTML = '<div class="weather-loading"><i class="fas fa-spinner fa-spin"></i> Loading weather data...</div>';
+        resultDiv.style.display = 'block';
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+
+        setTimeout(() => {
+            const dummyWeather = {
+                name: city,
+                weather: [{ main: 'Clear', description: 'clear sky' }],
+                main: { temp: 298.15, humidity: 65, feels_like: 299.15, pressure: 1013 },
+                wind: { speed: 2.5 }
+            };
+            displayWeatherData(dummyWeather);
+            updateWeatherWidget('success', city, dummyWeather);
+        }, 1000);
+    }
+
+    function displayWeatherData(data) {
+        const weatherDiv = document.getElementById('weather-data');
+        const resultDiv = document.getElementById('weather-result');
+        weatherDiv.innerHTML = `
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div style="background: linear-gradient(135deg, #f0f7f0 0%, #e8f5e8 100%); padding: 20px; border-radius: 12px;">
+                    <h4 style="color: var(--primary);"><i class="fas fa-temperature-high"></i> Temperature</h4>
+                    <p style="font-size: 2rem; color: var(--primary); font-weight: bold;">${Math.round(data.main.temp - 273.15)}°C</p>
+                    <p style="color: #666;">Feels like ${Math.round(data.main.feels_like - 273.15)}°C</p>
+                </div>
+                <div style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); padding: 20px; border-radius: 12px;">
+                    <h4 style="color: #1976d2;"><i class="fas fa-cloud"></i> Conditions</h4>
+                    <p style="font-size: 1.3rem; color: #1976d2; font-weight: bold;">${data.weather[0].main}</p>
+                    <p style="color: #666; text-transform: capitalize;">${data.weather[0].description}</p>
+                </div>
+                <div style="background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%); padding: 20px; border-radius: 12px;">
+                    <h4 style="color: #388e3c;"><i class="fas fa-tint"></i> Humidity</h4>
+                    <p style="font-size: 2rem; color: #388e3c; font-weight: bold;">${data.main.humidity}%</p>
+                </div>
+                <div style="background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); padding: 20px; border-radius: 12px;">
+                    <h4 style="color: #f57c00;"><i class="fas fa-wind"></i> Wind</h4>
+                    <p style="font-size: 2rem; color: #f57c00; font-weight: bold;">${data.wind.speed} m/s</p>
+                </div>
+                <div style="background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%); padding: 20px; border-radius: 12px;">
+                    <h4 style="color: #c2185b;"><i class="fas fa-gauge"></i> Pressure</h4>
+                    <p style="font-size: 2rem; color: #c2185b; font-weight: bold;">${data.main.pressure} hPa</p>
+                </div>
+                <div style="background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); padding: 20px; border-radius: 12px;">
+                    <h4 style="color: #7b1fa2;"><i class="fas fa-map-marker-alt"></i> Location</h4>
+                    <p style="font-size: 1.3rem; color: #7b1fa2; font-weight: bold;">${data.name}</p>
+                </div>
+            </div>
+        `;
+        resultDiv.style.display = 'block';
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Initialize navigation
+    function initializeNavigation() {
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetPage = this.getAttribute('data-page');
+                pages.forEach(page => page.classList.remove('active'));
+                document.getElementById(targetPage).classList.add('active');
+                window.scrollTo(0, 0);
+            });
+        });
+
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('.nav-menu');
+        if (mobileMenuBtn && navMenu) {
+            mobileMenuBtn.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+        }
+    }
+
+    // Initialize forms
+    function initializeForms() {
+        const manualForm = document.getElementById('manual-form');
+        if (manualForm) {
+            manualForm.addEventListener('submit', handleManualForm);
+        }
+
+        const healthCardForm = document.getElementById('health-card-form');
+        if (healthCardForm) {
+            healthCardForm.addEventListener('submit', handleHealthCardForm);
+        }
+
+        const weatherForm = document.getElementById('weather-form');
+        if (weatherForm) {
+            weatherForm.addEventListener('submit', handleWeatherForm);
+        }
+
+        const chatForm = document.getElementById('chat-form');
+        if (chatForm) {
+            chatForm.addEventListener('submit', handleChatForm);
+        }
+    }
+
+    // Handle manual soil analysis form (dummy response)
+    function handleManualForm(e) {
+        e.preventDefault();
+        const submitBtn = document.getElementById('manual-submit-btn');
+        const resultDiv = document.getElementById('result');
+        const adviceContent = document.getElementById('advice-content');
+
+        // Get form data
+        const cropType = document.getElementById('crop-type').value || 'wheat';
+        const areaValue = document.getElementById('area-value').value || '1';
+        const areaUnit = document.getElementById('area-unit').value || 'ACRE';
+        const season = document.getElementById('season').value || 'RABI';
+        const language = document.getElementById('language').value || 'en';
+
+        // Simulate loading
+        submitBtn.innerHTML = '<span class="loading-spinner"></span>Processing with AI...';
+        submitBtn.disabled = true;
+        showWaitingMessage();
+
+        setTimeout(() => {
+            const dummyRecommendation = {
+                detectedSoilType: 'Loamy (Dummy)',
+                generalRecommendation: 'Use balanced fertilizer for optimal growth (Dummy advice)',
+                fertilizers: [
+                    { name: 'Dummy Fert', npkRatio: '10-10-10', company: 'Test Co', quantity: '10kg', applicationMethod: 'Spread evenly' }
+                ],
+                applicationTips: ['Apply in early morning (Dummy)', 'Water after application (Dummy)'],
+                seasonalAdvice: ['Monitor soil moisture (Dummy)', 'Check for pests (Dummy)'],
+                pesticideRecommendation: ['Use eco-friendly pesticide (Dummy)']
+            };
+            showAIRecommendation(dummyRecommendation, { cropType, areaValue, areaUnit, season, language }, 'Dummy analysis complete');
+            submitBtn.innerHTML = 'Get AI Soil Analysis';
+            submitBtn.disabled = false;
+        }, 1500);
+    }
+
+    // Handle health card form (dummy response)
+    function handleHealthCardForm(e) {
+        e.preventDefault();
+        const submitBtn = document.getElementById('health-card-submit-btn');
+        const resultDiv = document.getElementById('result');
+        const adviceContent = document.getElementById('advice-content');
+
+        // Validate required fields
+        if (!document.getElementById('health-card-image').files[0]) {
+            showError('Please upload your soil health card image');
+            return;
+        }
+
+        // Simulate loading
+        submitBtn.innerHTML = '<span class="loading-spinner"></span>Analyzing Health Card...';
+        submitBtn.disabled = true;
+        showHealthCardWaitingMessage();
+
+        setTimeout(() => {
+            const dummyRecommendation = {
+                cropType: 'Wheat (Dummy)',
+                detectedSoilType: 'Loamy (Dummy)',
+                areaValue: '1',
+                areaUnit: 'Acre',
+                season: 'Rabi',
+                generalRecommendation: 'Balanced fertilizer recommended (Dummy)',
+                fertilizers: [
+                    { name: 'Dummy Fert', npkRatio: '10-10-10', company: 'Test Co', quantity: '10kg', applicationMethod: 'Spread evenly' }
+                ],
+                applicationTips: ['Apply in early morning (Dummy)', 'Water after application (Dummy)'],
+                seasonalAdvice: ['Monitor soil moisture (Dummy)', 'Check for pests (Dummy)'],
+                pesticideRecommendation: ['Use eco-friendly pesticide (Dummy)'],
+                language: document.getElementById('health-card-language').value || 'en'
+            };
+            showHealthCardRecommendation(dummyRecommendation);
+            submitBtn.innerHTML = '<i class="fas fa-magic"></i> Analyze Health Card with AI';
+            submitBtn.disabled = false;
+        }, 1500);
+    }
+
+    // Handle chatbot form (dummy response)
+    function handleChatForm(e) {
+        e.preventDefault();
+        const messageInput = document.getElementById('chat-input');
+        const imageInput = document.getElementById('chat-image');
+        const language = document.getElementById('chat-language').value || 'en';
+        const message = messageInput.value.trim();
+        const image = imageInput.files[0];
+
+        if (!message && !image) {
+            alert('Please enter a message or upload an image');
+            return;
+        }
+
+        // Add user message
+        addChatMessage(message || 'Image uploaded', true, image);
+        messageInput.value = '';
+        imageInput.value = '';
+
+        // Show typing indicator
+        showTypingIndicator();
+
+        setTimeout(() => {
+            hideTypingIndicator();
+            addChatMessage('Dummy response: This is a test response from the AI assistant.', false);
+        }, 1000);
+    }
+
+    // Show waiting message
+    function showWaitingMessage() {
+        const resultDiv = document.getElementById('result');
+        const adviceContent = document.getElementById('advice-content');
+        adviceContent.innerHTML = `
+            <div class="waiting-message pulse-animation">
+                <div class="loading-spinner"></div>
+                <h4><i class="fas fa-robot"></i> AI Analysis in Progress</h4>
+                <p>Simulating AI analysis...</p>
+                <div class="processing-steps">
+                    <div class="processing-step"><i class="fas fa-microscope"></i><p>Analyzing Soil</p></div>
+                    <div class="processing-step"><i class="fas fa-seedling"></i><p>Crop Requirements</p></div>
+                    <div class="processing-step"><i class="fas fa-flask"></i><p>Fertilizer Matching</p></div>
+                    <div class="processing-step"><i class="fas fa-chart-line"></i><p>Recommendations</p></div>
+                </div>
+            </div>
+        `;
+        resultDiv.style.display = 'block';
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Show health card waiting message
+    function showHealthCardWaitingMessage() {
+        const resultDiv = document.getElementById('result');
+        const adviceContent = document.getElementById('advice-content');
+        adviceContent.innerHTML = `
+            <div class="waiting-message pulse-animation">
+                <div class="loading-spinner"></div>
+                <h4><i class="fas fa-id-card"></i> AI Health Card Analysis in Progress</h4>
+                <p>Simulating health card analysis...</p>
+                <div class="processing-steps">
+                    <div class="processing-step"><i class="fas fa-image"></i><p>Reading Image</p></div>
+                    <div class="processing-step"><i class="fas fa-search"></i><p>Extracting Data</p></div>
+                    <div class="processing-step"><i class="fas fa-calculator"></i><p>Analyzing NPK</p></div>
+                    <div class="processing-step"><i class="fas fa-flask"></i><p>Recommending</p></div>
+                </div>
+            </div>
+        `;
+        resultDiv.style.display = 'block';
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Show AI recommendation
+    function showAIRecommendation(recommendation, inputData, producerResponse) {
+        const resultDiv = document.getElementById('result');
+        const adviceContent = document.getElementById('advice-content');
+        adviceContent.innerHTML = `
+            <div class="success-message">
+                <h4><i class="fas fa-check-circle"></i> AI Soil Analysis Complete!</h4>
+                <p>Your personalized fertilizer recommendations are ready (Dummy)</p>
+            </div>
+            <div class="analysis-result">
+                <h4><i class="fas fa-seedling"></i> Soil Analysis Results</h4>
+                <div class="fertilizer-card">
+                    <h6><i class="fas fa-microscope"></i> Detected Soil Type</h6>
+                    <p>${recommendation.detectedSoilType}</p>
+                </div>
+                <div class="fertilizer-card">
+                    <h6><i class="fas fa-lightbulb"></i> General Recommendation</h6>
+                    <p>${recommendation.generalRecommendation}</p>
+                </div>
+            </div>
+            <div class="analysis-result">
+                <h4><i class="fas fa-flask"></i> Fertilizer Recommendations</h4>
+                ${recommendation.fertilizers.map(fertilizer => `
+                    <div class="fertilizer-card">
+                        <h6>${fertilizer.name} (${fertilizer.npkRatio})</h6>
+                        <p><strong>Company:</strong> ${fertilizer.company}</p>
+                        <p><strong>Quantity:</strong> ${fertilizer.quantity}</p>
+                        <p><strong>Application Method:</strong> ${fertilizer.applicationMethod}</p>
+                    </div>
+                `).join('')}
+            </div>
+            <div class="analysis-result">
+                <div class="recommendation-section">
+                    <h5><i class="fas fa-tips"></i> Application Tips</h5>
+                    <ul>${recommendation.applicationTips.map(tip => <li>${tip}</li>).join('')}</ul>
+                </div>
+            </div>
+            <div class="analysis-result">
+                <div class="recommendation-section">
+                    <h5><i class="fas fa-calendar-alt"></i> Seasonal Advice</h5>
+                    <ul>${recommendation.seasonalAdvice.map(advice => <li>${advice}</li>).join('')}</ul>
+                </div>
+            </div>
+            <div class="analysis-result">
+                <div class="recommendation-section">
+                    <h5><i class="fas fa-bug"></i> Pesticide Recommendations</h5>
+                    <ul>${recommendation.pesticideRecommendation.map(pest => <li>${pest}</li>).join('')}</ul>
+                </div>
+            </div>
+        `;
+        resultDiv.style.display = 'block';
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Show health card recommendation
+    function showHealthCardRecommendation(recommendation) {
+        const resultDiv = document.getElementById('result');
+        const adviceContent = document.getElementById('advice-content');
+        adviceContent.innerHTML = `
+            <div class="success-message">
+                <h4><i class="fas fa-check-circle"></i> Health Card Analysis Complete!</h4>
+                <p>AI has successfully extracted and analyzed your soil health card data (Dummy)</p>
+            </div>
+            <div class="analysis-result">
+                <h4><i class="fas fa-id-card"></i> Extracted Soil Health Card Data</h4>
+                <div class="fertilizer-card">
+                    <h6><i class="fas fa-seedling"></i> Detected Crop Type</h6>
+                    <p>${recommendation.cropType}</p>
+                </div>
+                <div class="fertilizer-card">
+                    <h6><i class="fas fa-microscope"></i> Soil Analysis</h6>
+                    <p><strong>Soil Type:</strong> ${recommendation.detectedSoilType}</p>
+                    <p><strong>Area:</strong> ${recommendation.areaValue} ${recommendation.areaUnit.toLowerCase()}</p>
+                    <p><strong>Season:</strong> ${recommendation.season}</p>
+                </div>
+                <div class="fertilizer-card">
+                    <h6><i class="fas fa-lightbulb"></i> General Recommendation</h6>
+                    <p>${recommendation.generalRecommendation}</p>
+                </div>
+            </div>
+            <div class="analysis-result">
+                <h4><i class="fas fa-flask"></i> Fertilizer Recommendations</h4>
+                ${recommendation.fertilizers.map(fertilizer => `
+                    <div class="fertilizer-card">
+                        <h6>${fertilizer.name} (${fertilizer.npkRatio})</h6>
+                        <p><strong>Company:</strong> ${fertilizer.company}</p>
+                        <p><strong>Quantity:</strong> ${fertilizer.quantity}</p>
+                        <p><strong>Application Method:</strong> ${fertilizer.applicationMethod}</p>
+                    </div>
+                `).join('')}
+            </div>
+            <div class="analysis-result">
+                <div class="recommendation-section">
+                    <h5><i class="fas fa-tips"></i> Application Tips</h5>
+                    <ul>${recommendation.applicationTips.map(tip => <li>${tip}</li>).join('')}</ul>
+                </div>
+            </div>
+            <div class="analysis-result">
+                <div class="recommendation-section">
+                    <h5><i class="fas fa-calendar-alt"></i> Seasonal Advice</h5>
+                    <ul>${recommendation.seasonalAdvice.map(advice => <li>${advice}</li>).join('')}</ul>
+                </div>
+            </div>
+            <div class="analysis-result">
+                <div class="recommendation-section">
+                    <h5><i class="fas fa-bug"></i> Pesticide & Disease Management</h5>
+                    <ul>${recommendation.pesticideRecommendation.map(pest => <li>${pest}</li>).join('')}</ul>
+                </div>
+            </div>
+        `;
+        resultDiv.style.display = 'block';
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Show error message
+    function showError(errorMessage) {
+        const resultDiv = document.getElementById('result');
+        const adviceContent = document.getElementById('advice-content');
+        adviceContent.innerHTML = `
+            <div class="error-message">
+                <h4><i class="fas fa-exclamation-triangle"></i> Analysis Error</h4>
+                <p>${errorMessage} (Dummy)</p>
+            </div>
+        `;
+        resultDiv.style.display = 'block';
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Add chat message
+    function addChatMessage(message, isUser, image = null) {
+        const chatMessages = document.getElementById('chat-messages');
+        const messageDiv = document.createElement('div');
+        messageDiv.className = chat-message ${isUser ? 'user-message' : 'bot-message'};
+        let imageHtml = '';
+        if (image && isUser) {
+            const imageUrl = URL.createObjectURL(image);
+            imageHtml = <div style="margin-bottom: 8px;"><img src="${imageUrl}" alt="Uploaded image" style="max-width: 200px; max-height: 150px; border-radius: 8px;"></div>;
+        }
+        const icon = isUser ? '<i class="fas fa-user" style="color: white; margin-right: 8px;"></i>' :
+                            '<i class="fas fa-robot" style="color: var(--primary); margin-right: 8px;"></i>';
+        messageDiv.innerHTML = `
+            <div class="message-content">
+                ${imageHtml}
+                ${icon}${message}
+            </div>
+        `;
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Show typing indicator
+    function showTypingIndicator() {
+        const chatMessages = document.getElementById('chat-messages');
+        const typingDiv = document.createElement('div');
+        typingDiv.className = 'typing-indicator';
+        typingDiv.id = 'typing-indicator';
+        typingDiv.innerHTML = '<i class="fas fa-robot" style="color: var(--primary); margin-right: 8px;"></i>AI Assistant is thinking<span class="typing-dots"></span>';
+        chatMessages.appendChild(typingDiv);
+        typingDiv.style.display = 'block';
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Hide typing indicator
+    function hideTypingIndicator() {
+        const typingIndicator = document.getElementById('typing-indicator');
+        if (typingIndicator) {
+            typingIndicator.remove();
+        }
+    }
+
+    // Handle weather form
+    function handleWeatherForm(e) {
+        e.preventDefault();
+        const city = document.getElementById('weather-city').value.trim();
+        getWeatherForCity(city);
+    }
+
+    // Initialize weather widget
+    function initializeWeatherWidget() {
+        setTimeout(() => {
+            loadWeatherForCity(userCity || 'Delhi');
+        }, 1000);
+    }
+
+    // Update welcome message for chatbot
+    function updateWelcomeMessage() {
+        const language = document.getElementById('chat-language').value;
+        const welcomeMessages = {
+            'en': 'Hello! I\'m your AI agriculture assistant. Ask me about crops, soil, fertilizers, pest control, or any farming-related questions. I can also analyze images of your plants or soil!',
+            'hi': 'नमस्ते! मैं आपका AI कृषि सहायक हूं। मुझसे फसल, मिट्टी, खाद, कीड़े-मकोड़े नियंत्रण, या किसी भी खेती संबंधी प्रश्न पूछें। मैं आपके पौधों या मिट्टी की तस्वीरों का विश्लेषण भी कर सकता हूं!'
+        };
+        const message = welcomeMessages[language] || welcomeMessages['en'];
+        const welcomeMessageContent = document.querySelector('#welcome-message .message-content');
+        if (welcomeMessageContent) {
+            welcomeMessageContent.innerHTML = <i class="fas fa-robot" style="color: var(--primary); margin-right: 8px;"></i>${message};
+        }
+        const placeholderTexts = {
+            'en': 'Ask about farming, crops, soil, fertilizers...',
+            'hi': 'खेती, फसल, मिट्टी, खाद के बारे में पूछें...'
+        };
+        document.getElementById('chat-input').placeholder = placeholderTexts[language] || placeholderTexts['en'];
+    }
+
+    // Global functions
+    window.showLoginForm = showLoginForm;
+    window.showSignupForm = showSignupForm;
+    window.signup = signup;
+    window.sendOtp = sendOtp;
+    window.verifyOtp = verifyOtp;
+    window.resendOtp = resendOtp;
+    window.logout = logout;
+    window.updateWelcomeMessage = updateWelcomeMessage;
+    window.toggleAnalysisMethod = toggleAnalysisMethod;
+    window.previewImage = previewImage;
+    window.removeImage = removeImage;
+
+</script>
+</body>
+</html>
+    
